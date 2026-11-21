@@ -203,7 +203,7 @@ function updateComplaint(id, updates) {
     return complaints[index];
 }
 
-/** Increment the upvote counter for a complaint */
+/** Increment or toggle the vote counter for a complaint */
 function upvoteComplaint(id) {
     var complaints = getAllComplaints();
     var complaint  = complaints.find(function (c) { return c.id === id; });
@@ -212,6 +212,21 @@ function upvoteComplaint(id) {
     complaint.upvotes = (complaint.upvotes || 0) + 1;
     saveAllComplaints(complaints);
     return complaint.upvotes;
+}
+
+/** Controlled single-vote toggle (prevents spamming) */
+function toggleVoteComplaint(id, currentlyVoted) {
+    var complaints = getAllComplaints();
+    var complaint  = complaints.find(function (c) { return c.id === id; });
+    if (!complaint) return { count: 0, voted: false };
+
+    if (currentlyVoted) {
+        complaint.upvotes = Math.max(0, (complaint.upvotes || 0) - 1);
+    } else {
+        complaint.upvotes = (complaint.upvotes || 0) + 1;
+    }
+    saveAllComplaints(complaints);
+    return { count: complaint.upvotes, voted: !currentlyVoted };
 }
 
 /** Compute summary statistics for the dashboard */

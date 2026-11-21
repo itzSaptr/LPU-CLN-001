@@ -289,12 +289,29 @@ function renderFeed() {
     });
     list.innerHTML = html;
 
+    // Controlled Single-Vote Toggle (Anti-Spam)
     list.querySelectorAll('.upvote-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
-            var id       = btn.getAttribute('data-id');
-            var newCount = upvoteComplaint(id);
-            btn.querySelector('.upvote-count').textContent = newCount;
-            btn.classList.add('upvoted');
+            var id = btn.getAttribute('data-id');
+            var userVotes = JSON.parse(localStorage.getItem('ecoclean_user_votes') || '{}');
+            var currentlyVoted = !!userVotes[id];
+
+            var result = toggleVoteComplaint(id, currentlyVoted);
+
+            if (result.voted) {
+                userVotes[id] = true;
+                btn.classList.add('upvoted');
+                btn.setAttribute('aria-pressed', 'true');
+                showToast('Vote confirmed for ticket ' + id, 'success');
+            } else {
+                delete userVotes[id];
+                btn.classList.remove('upvoted');
+                btn.setAttribute('aria-pressed', 'false');
+                showToast('Vote removed from ticket ' + id, 'success');
+            }
+
+            localStorage.setItem('ecoclean_user_votes', JSON.stringify(userVotes));
+            btn.querySelector('.upvote-count').textContent = '(' + result.count + ')';
         });
     });
 }
@@ -302,6 +319,9 @@ function renderFeed() {
 function buildFeedCard(c) {
     var displayName = c.anonymous ? 'Anonymous Member' : c.studentName;
     var timeAgo     = formatTimeAgo(c.createdAt);
+
+    var userVotes = JSON.parse(localStorage.getItem('ecoclean_user_votes') || '{}');
+    var isVoted   = !!userVotes[c.id];
 
     var imageHtml = '';
     if (c.image) {
@@ -343,9 +363,9 @@ function buildFeedCard(c) {
                         timeAgo +
                     '</span>' +
                 '</div>' +
-                '<button class="upvote-btn" data-id="' + c.id + '" type="button" aria-label="Endorse this incident">' +
+                '<button class="upvote-btn ' + (isVoted ? 'upvoted' : '') + '" data-id="' + c.id + '" type="button" aria-pressed="' + isVoted + '" aria-label="Vote for this incident report">' +
                     '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>' +
-                    '<span>Verify</span>' +
+                    '<span>Vote</span>' +
                     '<span class="upvote-count">(' + c.upvotes + ')</span>' +
                 '</button>' +
             '</div>' +

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard — LPU EcoClean Operations</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
 
@@ -15,7 +16,17 @@
             <div class="login-header">
                 <div class="login-badge-row">
                     <span class="auth-pill">FACILITY MGMT PORTAL</span>
-                    <span class="auth-ver">SEC // V2.1</span>
+                    <button class="btn btn-outline btn-sm theme-toggle-btn" type="button" aria-label="Toggle visual theme">
+                        <svg class="theme-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                        </svg>
+                        <svg class="theme-icon-moon" style="display:none;" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                        <span class="theme-label">Theme</span>
+                    </button>
                 </div>
                 <h1>Administrative Access</h1>
                 <p>Authorized access for LPU sanitation management &amp; supervisor staff only.</p>
@@ -125,6 +136,18 @@
             </nav>
 
             <div class="header-actions">
+                <button class="btn btn-outline btn-sm theme-toggle-btn" type="button" aria-label="Toggle visual theme">
+                    <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                    </svg>
+                    <svg class="theme-icon-moon" style="display:none;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <span class="theme-label">Theme</span>
+                </button>
+
                 <div class="admin-session-pill">
                     <span class="status-dot"></span>
                     <span id="adminUser">Staff: Admin</span>

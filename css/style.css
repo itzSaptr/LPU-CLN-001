@@ -57,6 +57,95 @@
     --transition:       all 0.18s cubic-bezier(0.2, 0.8, 0.4, 1);
 }
 
+/* ---------- Dark Theme Tokens (Risograph Night Register) ---------- */
+[data-theme="dark"] {
+    --paper:            #141210;
+    --paper-deep:       #1D1A17;
+    --surface:          #221F1C;
+    --surface-tint:     #292521;
+    --surface-dark:     #0D0C0B;
+    
+    --ink:              #F4F1EA;
+    --ink-muted:        #B2ACA0;
+    --ink-subtle:       #7B7569;
+    --ink-light:        #141210;
+    
+    --riso-red:         #F0705A;
+    --riso-red-soft:    rgba(240, 112, 90, 0.16);
+    --riso-red-border:  #B8321F;
+    
+    --riso-green:       #38A169;
+    --riso-green-soft:  rgba(56, 161, 105, 0.16);
+    --riso-green-border:#1F7A52;
+    
+    --riso-ochre:       #E5A638;
+    --riso-ochre-soft:  rgba(229, 166, 56, 0.16);
+    --riso-ochre-border:#B87314;
+    
+    --riso-cobalt:      #4D93D6;
+    --riso-cobalt-soft: rgba(77, 147, 214, 0.16);
+    --riso-cobalt-border:#235687;
+
+    --border-ink:       #ECE8DD;
+    --border-rule:      rgba(244, 241, 234, 0.16);
+    --border-rule-subtle: rgba(244, 241, 234, 0.08);
+
+    --shadow-flat:      3px 3px 0 #000000;
+    --shadow-flat-sm:   2px 2px 0 #000000;
+    --shadow-flat-lg:   5px 5px 0 #000000;
+}
+
+[data-theme="dark"] select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23F4F1EA' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .card {
+    box-shadow: 3px 3px 0 #000000;
+}
+
+[data-theme="dark"] .admin-row {
+    box-shadow: 2px 2px 0 #000000;
+}
+
+[data-theme="dark"] .kpi-card {
+    box-shadow: 2px 2px 0 #000000;
+}
+
+[data-theme="dark"] .feed-card {
+    box-shadow: 2px 2px 0 #000000;
+}
+
+[data-theme="dark"] .nav-tabs {
+    background: #0D0C0B;
+    border-color: #38342E;
+}
+
+[data-theme="dark"] .nav-tab.active {
+    background: var(--paper-deep);
+    color: var(--ink);
+    border-color: var(--border-ink);
+}
+
+[data-theme="dark"] .segmented-control {
+    background: #1A1715;
+    border-color: var(--border-ink);
+}
+
+[data-theme="dark"] .seg-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-ink);
+    box-shadow: 1.5px 1.5px 0 #000000;
+}
+
+[data-theme="dark"] .theme-toggle-btn {
+    border-color: var(--border-rule);
+    color: var(--ink);
+}
+[data-theme="dark"] .theme-toggle-btn:hover {
+    border-color: var(--ink);
+}
+
 /* ---------- Reset & Base ---------- */
 *, *::before, *::after {
     margin: 0;
@@ -1638,6 +1727,33 @@ textarea {
         flex-direction: column;
         text-align: center;
     }
+}
+
+/* ---------- Theme Circular Ripple Transition ---------- */
+.theme-circle-ripple {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    clip-path: circle(0px at var(--origin-x, 50%) var(--origin-y, 50%));
+    transition: clip-path 0.52s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.theme-circle-ripple.active {
+    clip-path: circle(var(--target-radius, 150vw) at var(--origin-x, 50%) var(--origin-y, 50%));
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
 }
 
 /* ---------- Print Manifest Media Query ---------- */

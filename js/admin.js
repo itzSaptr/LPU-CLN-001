@@ -337,8 +337,11 @@ function openActionModal(id) {
 /* ==================== CHARTS (Risograph Ink Styling) ==================== */
 
 function renderCharts() {
-    renderBarChart('categoryChart', getCountsByKey('category'), '#1E6E49'); // Forest green
-    renderBarChart('locationChart', getCountsByKey('location'), '#235687'); // Cobalt ink
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var barColor1 = isDark ? '#38A169' : '#1E6E49';
+    var barColor2 = isDark ? '#4D93D6' : '#235687';
+    renderBarChart('categoryChart', getCountsByKey('category'), barColor1);
+    renderBarChart('locationChart', getCountsByKey('location'), barColor2);
 }
 
 function getCountsByKey(key) {
@@ -363,10 +366,12 @@ function renderBarChart(canvasId, data, color) {
     var width  = canvas.width;
     var height = canvas.height;
 
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
     ctx.clearRect(0, 0, width, height);
 
     if (!data.labels.length) {
-        ctx.fillStyle = '#5C574E';
+        ctx.fillStyle = isDark ? '#B2ACA0' : '#5C574E';
         ctx.font      = '12px ui-monospace, "SF Mono", Menlo, monospace';
         ctx.textAlign = 'center';
         ctx.fillText('NO DATA REGISTERED', width / 2, height / 2);
@@ -381,7 +386,7 @@ function renderBarChart(canvasId, data, color) {
     var gap           = (barAreaWidth - barWidth * data.labels.length) / (data.labels.length + 1);
 
     // Draw grid lines
-    ctx.strokeStyle = 'rgba(26, 23, 21, 0.12)';
+    ctx.strokeStyle = isDark ? 'rgba(244, 241, 234, 0.15)' : 'rgba(26, 23, 21, 0.12)';
     ctx.lineWidth   = 1;
     ctx.setLineDash([3, 3]);
 
@@ -393,7 +398,7 @@ function renderBarChart(canvasId, data, color) {
         ctx.stroke();
 
         var val = Math.round(maxVal - (maxVal / 4) * i);
-        ctx.fillStyle = '#8A8376';
+        ctx.fillStyle = isDark ? '#7B7569' : '#8A8376';
         ctx.font      = '10px ui-monospace, "SF Mono", Menlo, monospace';
         ctx.textAlign = 'right';
         ctx.fillText(val, padding - 8, y + 4);
@@ -407,7 +412,7 @@ function renderBarChart(canvasId, data, color) {
         var y    = padding + barAreaH - barH;
 
         // Shadow offset
-        ctx.fillStyle = '#1A1715';
+        ctx.fillStyle = isDark ? '#000000' : '#1A1715';
         ctx.fillRect(x + 2, y + 2, barWidth, barH);
 
         // Main colored bar
@@ -415,18 +420,18 @@ function renderBarChart(canvasId, data, color) {
         ctx.fillRect(x, y, barWidth, barH);
 
         // Top cap line
-        ctx.strokeStyle = '#1A1715';
+        ctx.strokeStyle = isDark ? '#ECE8DD' : '#1A1715';
         ctx.lineWidth   = 1.5;
         ctx.strokeRect(x, y, barWidth, barH);
 
         // Value label
-        ctx.fillStyle = '#1A1715';
+        ctx.fillStyle = isDark ? '#F4F1EA' : '#1A1715';
         ctx.font      = 'bold 11px ui-monospace, "SF Mono", Menlo, monospace';
         ctx.textAlign = 'center';
         ctx.fillText(data.values[idx], x + barWidth / 2, y - 6);
 
         // X-axis label
-        ctx.fillStyle = '#5C574E';
+        ctx.fillStyle = isDark ? '#B2ACA0' : '#5C574E';
         ctx.font      = '9px ui-monospace, "SF Mono", Menlo, monospace';
         ctx.textAlign = 'center';
         var shortLabel = label.length > 9 ? label.substring(0, 8) + '…' : label;
