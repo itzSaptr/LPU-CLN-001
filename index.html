@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LPU EcoClean — Campus Cleanliness Feedback Portal</title>
+    <title>LPU EcoClean — Campus Sanitation &amp; Facility Feedback</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,394 +12,371 @@
     <header class="header">
         <div class="container header-content">
             <div class="logo">
-                <span class="logo-icon">🌿</span>
+                <div class="logo-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
                 <div>
-                    <h1>LPU EcoClean</h1>
-                    <span class="tagline">Campus Cleanliness Feedback Portal</span>
+                    <div class="logo-title-row">
+                        <span class="logo-title">LPU EcoClean</span>
+                        <span class="logo-reg">REF // G12-CSE326</span>
+                    </div>
+                    <span class="tagline">Campus Sanitation &amp; Infrastructure Portal</span>
                 </div>
             </div>
-            <nav class="nav-tabs">
-                <button class="nav-tab active" data-view="student">📋 Student Portal</button>
-                <button class="nav-tab" data-view="admin">📊 Admin Dashboard</button>
+
+            <nav class="nav-tabs" aria-label="Portal Navigation">
+                <a href="index.html" class="nav-tab active">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    <span>Student Portal</span>
+                </a>
+                <a href="admin.html" class="nav-tab">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Admin Dashboard</span>
+                </a>
             </nav>
-            <button class="btn btn-outline" id="teamInfoBtn">👥 Team Info</button>
+
+            <button class="btn btn-outline" id="teamInfoBtn" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Team Roster</span>
+            </button>
         </div>
     </header>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="container">
+    <main class="container page-main">
+        <div class="student-layout">
 
-        <!-- ========== STUDENT PORTAL VIEW ========== -->
-        <section id="studentView" class="view active">
-            <div class="student-layout">
+            <!-- LEFT: Complaint Submission Form -->
+            <div class="form-section">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <div class="card-kicker">DISPATCH FORM // SECTION 01</div>
+                        <h2>Log Cleanliness Incident</h2>
+                        <p>Submit campus cleanliness issues directly to the Facilities Maintenance team.</p>
+                    </div>
 
-                <!-- LEFT: Complaint Submission Form -->
-                <div class="form-section">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>📝 Report a Cleanliness Issue</h2>
-                            <p>Help us keep LPU campus clean and green</p>
-                        </div>
-                        <form id="complaintForm" class="card-body" novalidate>
-                            <!-- Reporter Details -->
-                            <div class="form-group">
-                                <label for="studentName">Your Name <span class="required">*</span></label>
-                                <input type="text" id="studentName" placeholder="Enter your full name" required>
+                    <form id="complaintForm" class="card-body" novalidate>
+                        <!-- Section: Student Metadata -->
+                        <div class="form-section-title">01 / Reporter Identification</div>
+
+                        <div class="form-row">
+                            <div class="form-group ink-field-wrap">
+                                <label for="studentName">Student Name <span class="required">*</span></label>
+                                <input type="text" id="studentName" placeholder="Full Name" autocomplete="name" required>
+                                <span class="ink-line" aria-hidden="true"></span>
                                 <span class="error-msg" id="nameError"></span>
                             </div>
-                            <div class="form-group">
-                                <label for="regNumber">Registration Number <span class="required">*</span></label>
-                                <input type="text" id="regNumber" placeholder="e.g., 12611394" required>
+                            <div class="form-group ink-field-wrap">
+                                <label for="regNumber">Registration No. <span class="required">*</span></label>
+                                <input type="text" id="regNumber" placeholder="8-digit ID (e.g. 12611394)" maxlength="8" required>
+                                <span class="ink-line" aria-hidden="true"></span>
                                 <span class="error-msg" id="regError"></span>
                             </div>
-
-                            <!-- Category & Priority -->
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="category">Category <span class="required">*</span></label>
-                                    <select id="category" required>
-                                        <option value="">Select Category</option>
-                                        <option value="Restrooms">Restrooms</option>
-                                        <option value="Classrooms/Labs">Classrooms / Labs</option>
-                                        <option value="Waste Bin Overflow">Waste Bin Overflow</option>
-                                        <option value="Food Courts/Kiosks">Food Courts / Kiosks</option>
-                                        <option value="Hostel Corridors">Hostel Corridors</option>
-                                        <option value="Water Coolers">Water Coolers</option>
-                                        <option value="Gardens/Lawns">Gardens / Lawns</option>
-                                        <option value="Parking Area">Parking Area</option>
-                                        <option value="Others">Others</option>
-                                    </select>
-                                    <span class="error-msg" id="categoryError"></span>
-                                </div>
-                                <div class="form-group">
-                                    <label for="priority">Priority <span class="required">*</span></label>
-                                    <select id="priority" required>
-                                        <option value="">Select Priority</option>
-                                        <option value="Low">🟢 Low</option>
-                                        <option value="Medium">🟡 Medium</option>
-                                        <option value="High">🟠 High</option>
-                                        <option value="Urgent">🔴 Urgent</option>
-                                    </select>
-                                    <span class="error-msg" id="priorityError"></span>
-                                </div>
-                            </div>
-
-                            <!-- Location -->
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="location">Block / Location <span class="required">*</span></label>
-                                    <select id="location" required>
-                                        <option value="">Select Location</option>
-                                        <option value="Block 34">Block 34</option>
-                                        <option value="Block 36">Block 36</option>
-                                        <option value="Block 38">Block 38</option>
-                                        <option value="Block 32">Block 32</option>
-                                        <option value="Block 28">Block 28</option>
-                                        <option value="Uni Mall">Uni Mall</option>
-                                        <option value="Central Library">Central Library</option>
-                                        <option value="BH-1">BH-1 (Boys Hostel)</option>
-                                        <option value="BH-2">BH-2 (Boys Hostel)</option>
-                                        <option value="BH-3">BH-3 (Boys Hostel)</option>
-                                        <option value="GH-1">GH-1 (Girls Hostel)</option>
-                                        <option value="GH-2">GH-2 (Girls Hostel)</option>
-                                        <option value="Sports Complex">Sports Complex</option>
-                                        <option value="Cafeteria">Cafeteria</option>
-                                        <option value="Others">Others</option>
-                                    </select>
-                                    <span class="error-msg" id="locationError"></span>
-                                </div>
-                                <div class="form-group">
-                                    <label for="floor">Floor</label>
-                                    <select id="floor">
-                                        <option value="">Select Floor</option>
-                                        <option value="Ground">Ground Floor</option>
-                                        <option value="1st">1st Floor</option>
-                                        <option value="2nd">2nd Floor</option>
-                                        <option value="3rd">3rd Floor</option>
-                                        <option value="4th">4th Floor</option>
-                                        <option value="5th">5th Floor</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="roomArea">Room / Specific Area</label>
-                                <input type="text" id="roomArea" placeholder="e.g., Room 301, Near Lift, Corridor">
-                            </div>
-
-                            <!-- Description -->
-                            <div class="form-group">
-                                <label for="description">
-                                    Description <span class="required">*</span>
-                                    <span class="char-count" id="charCount">0 / 500</span>
-                                </label>
-                                <textarea id="description" rows="4" maxlength="500" placeholder="Describe the cleanliness issue in detail..." required></textarea>
-                                <span class="error-msg" id="descError"></span>
-                            </div>
-
-                            <!-- Image Upload -->
-                            <div class="form-group">
-                                <label>Attach Photo (Optional)</label>
-                                <div class="upload-area" id="uploadArea">
-                                    <input type="file" id="imageUpload" accept="image/*" hidden>
-                                    <div class="upload-placeholder" id="uploadPlaceholder">
-                                        <span class="upload-icon">📷</span>
-                                        <p>Click or drag to upload an image</p>
-                                        <small>JPG, PNG — max 2 MB</small>
-                                    </div>
-                                    <div class="image-preview" id="imagePreview" style="display:none;">
-                                        <img id="previewImg" src="" alt="Preview">
-                                        <button type="button" class="btn-remove-img" id="removeImg">✕</button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Anonymous Toggle -->
-                            <div class="form-group checkbox-group">
-                                <label class="checkbox-label">
-                                    <input type="checkbox" id="anonymous">
-                                    <span>Submit anonymously (your name will be hidden)</span>
-                                </label>
-                            </div>
-
-                            <button type="submit" class="btn btn-primary btn-full">🚀 Submit Report</button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- RIGHT: Tracking Feed -->
-                <div class="feed-section">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>📍 Track &amp; Community Feed</h2>
-                            <p>View and track reported issues across campus</p>
                         </div>
-                        <div class="card-body">
-                            <div class="search-bar">
-                                <input type="text" id="searchTicket" placeholder="🔍 Search by Ticket ID (e.g., LPU-CLN-104)">
+
+                        <!-- Section: Categorization -->
+                        <div class="form-section-title">02 / Classification &amp; Urgency</div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">Issue Category <span class="required">*</span></label>
+                                <select id="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Restrooms">Restrooms &amp; Sanitization</option>
+                                    <option value="Classrooms/Labs">Classrooms &amp; Laboratories</option>
+                                    <option value="Waste Bin Overflow">Waste Bin &amp; Litter Overflow</option>
+                                    <option value="Food Courts/Kiosks">Food Courts &amp; Kiosks</option>
+                                    <option value="Hostel Corridors">Hostel Corridors &amp; Common Areas</option>
+                                    <option value="Water Coolers">Water Coolers &amp; Dispensers</option>
+                                    <option value="Gardens/Lawns">Lawns &amp; Outdoor Grounds</option>
+                                    <option value="Parking Area">Parking &amp; Transit Areas</option>
+                                    <option value="Others">General / Other Issues</option>
+                                </select>
+                                <span class="error-msg" id="categoryError"></span>
                             </div>
-                            <div class="filter-tabs">
-                                <button class="filter-tab active" data-status="all">All</button>
-                                <button class="filter-tab" data-status="Pending">⏳ Pending</button>
-                                <button class="filter-tab" data-status="In Progress">🔧 In Progress</button>
-                                <button class="filter-tab" data-status="Resolved">✅ Resolved</button>
-                            </div>
-                            <div class="feed-list" id="feedList">
-                                <!-- Complaint cards rendered by JavaScript -->
+
+                            <div class="form-group">
+                                <label for="priority">Priority Level <span class="required">*</span></label>
+                                <select id="priority" required>
+                                    <option value="">Select Severity</option>
+                                    <option value="Low">Low — Routine maintenance</option>
+                                    <option value="Medium">Medium — Attention within 24h</option>
+                                    <option value="High">High — Rapid response needed</option>
+                                    <option value="Urgent">Urgent — Hazardous / Immediate</option>
+                                </select>
+                                <span class="error-msg" id="priorityError"></span>
                             </div>
                         </div>
+
+                        <!-- Section: Location -->
+                        <div class="form-section-title">03 / Exact Campus Coordinates</div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="location">Campus Block / Zone <span class="required">*</span></label>
+                                <select id="location" required>
+                                    <option value="">Select Location</option>
+                                    <option value="Block 34">Block 34 (Academic)</option>
+                                    <option value="Block 36">Block 36 (Engineering)</option>
+                                    <option value="Block 38">Block 38 (Computer Science)</option>
+                                    <option value="Block 32">Block 32 (Applied Sciences)</option>
+                                    <option value="Block 28">Block 28 (Management)</option>
+                                    <option value="Uni Mall">Uni Mall Complex</option>
+                                    <option value="Central Library">Central Library</option>
+                                    <option value="BH-1">BH-1 (Boys Residence)</option>
+                                    <option value="BH-2">BH-2 (Boys Residence)</option>
+                                    <option value="BH-3">BH-3 (Boys Residence)</option>
+                                    <option value="GH-1">GH-1 (Girls Residence)</option>
+                                    <option value="GH-2">GH-2 (Girls Residence)</option>
+                                    <option value="Sports Complex">Indoor Sports Complex</option>
+                                    <option value="Cafeteria">Main Cafeteria &amp; Mess</option>
+                                    <option value="Others">Other Outer Grounds</option>
+                                </select>
+                                <span class="error-msg" id="locationError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="floor">Floor Level</label>
+                                <select id="floor">
+                                    <option value="">Select Floor</option>
+                                    <option value="Basement">Basement</option>
+                                    <option value="Ground">Ground Floor</option>
+                                    <option value="1st">Level 01</option>
+                                    <option value="2nd">Level 02</option>
+                                    <option value="3rd">Level 03</option>
+                                    <option value="4th">Level 04</option>
+                                    <option value="5th">Level 05</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group ink-field-wrap">
+                            <label for="roomArea">Specific Room or Landmark</label>
+                            <input type="text" id="roomArea" placeholder="e.g. Room 304, Near Lift Lobby B, East Staircase">
+                            <span class="ink-line" aria-hidden="true"></span>
+                        </div>
+
+                        <!-- Section: Description -->
+                        <div class="form-section-title">04 / Incident Description</div>
+
+                        <div class="form-group ink-field-wrap">
+                            <label for="description">
+                                <span>Detailed Description <span class="required">*</span></span>
+                                <span class="char-count" id="charCount">0 / 500</span>
+                            </label>
+                            <textarea id="description" rows="4" maxlength="500" placeholder="Provide accurate observations (minimum 20 characters) to assist sanitation staff..." required></textarea>
+                            <span class="ink-line" aria-hidden="true"></span>
+                            <span class="error-msg" id="descError"></span>
+                        </div>
+
+                        <!-- Section: Evidence Upload -->
+                        <div class="form-group">
+                            <label>Visual Evidence Attachment (Optional)</label>
+                            <div class="upload-area" id="uploadArea">
+                                <input type="file" id="imageUpload" accept="image/*" hidden>
+                                <div class="upload-placeholder" id="uploadPlaceholder">
+                                    <svg class="upload-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                                        <polyline points="21 15 16 10 5 21"/>
+                                    </svg>
+                                    <p>Drop file here or click to browse</p>
+                                    <small>JPEG, PNG up to 2MB. Image will render in community log.</small>
+                                </div>
+                                <div class="image-preview" id="imagePreview" style="display:none;">
+                                    <img id="previewImg" src="" alt="Incident Preview">
+                                    <button type="button" class="btn-remove-img" id="removeImg" title="Remove attachment">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <line x1="18" y1="6" x2="6" y2="18"/>
+                                            <line x1="6" y1="6" x2="18" y2="18"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Privacy Toggle -->
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="anonymous">
+                                <span class="checkbox-box"></span>
+                                <span>File as Anonymous Entry (hide identity from public feed)</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Submit Dispatch Record</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RIGHT: Tracking Feed -->
+            <div class="feed-section">
+                <div class="card feed-card-wrapper">
+                    <div class="card-header">
+                        <div class="card-kicker">INCIDENT LOG // LIVE REGISTRY</div>
+                        <h2>Campus Cleanliness Registry</h2>
+                        <p>Real-time log of logged sanitation requests and resolution states.</p>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- ========== ADMIN DASHBOARD VIEW ========== -->
-        <section id="adminView" class="view">
-
-            <!-- KPI Metric Cards -->
-            <div class="kpi-row">
-                <div class="kpi-card kpi-total">
-                    <div class="kpi-icon">📊</div>
-                    <div class="kpi-value" id="kpiTotal">0</div>
-                    <div class="kpi-label">Total Reports</div>
-                </div>
-                <div class="kpi-card kpi-pending">
-                    <div class="kpi-icon">⏳</div>
-                    <div class="kpi-value" id="kpiPending">0</div>
-                    <div class="kpi-label">Pending</div>
-                </div>
-                <div class="kpi-card kpi-progress">
-                    <div class="kpi-icon">🔧</div>
-                    <div class="kpi-value" id="kpiProgress">0</div>
-                    <div class="kpi-label">In Progress</div>
-                </div>
-                <div class="kpi-card kpi-resolved">
-                    <div class="kpi-icon">✅</div>
-                    <div class="kpi-value" id="kpiResolved">0</div>
-                    <div class="kpi-label">Resolved</div>
-                </div>
-                <div class="kpi-card kpi-urgent">
-                    <div class="kpi-icon">🔴</div>
-                    <div class="kpi-value" id="kpiUrgent">0</div>
-                    <div class="kpi-label">Critical / Urgent</div>
-                </div>
-            </div>
-
-            <!-- Filter Controls -->
-            <div class="card admin-filters">
-                <div class="card-header">
-                    <h2>🔍 Filter &amp; Manage Reports</h2>
-                </div>
-                <div class="card-body">
-                    <div class="filter-row">
-                        <select id="adminFilterBlock">
-                            <option value="">All Locations</option>
-                            <option value="Block 34">Block 34</option>
-                            <option value="Block 36">Block 36</option>
-                            <option value="Block 38">Block 38</option>
-                            <option value="Block 32">Block 32</option>
-                            <option value="Block 28">Block 28</option>
-                            <option value="Uni Mall">Uni Mall</option>
-                            <option value="Central Library">Central Library</option>
-                            <option value="BH-1">BH-1</option>
-                            <option value="BH-2">BH-2</option>
-                            <option value="BH-3">BH-3</option>
-                            <option value="GH-1">GH-1</option>
-                            <option value="GH-2">GH-2</option>
-                            <option value="Sports Complex">Sports Complex</option>
-                            <option value="Cafeteria">Cafeteria</option>
-                        </select>
-                        <select id="adminFilterCategory">
-                            <option value="">All Categories</option>
-                            <option value="Restrooms">Restrooms</option>
-                            <option value="Classrooms/Labs">Classrooms / Labs</option>
-                            <option value="Waste Bin Overflow">Waste Bin Overflow</option>
-                            <option value="Food Courts/Kiosks">Food Courts / Kiosks</option>
-                            <option value="Hostel Corridors">Hostel Corridors</option>
-                            <option value="Water Coolers">Water Coolers</option>
-                            <option value="Gardens/Lawns">Gardens / Lawns</option>
-                            <option value="Parking Area">Parking Area</option>
-                        </select>
-                        <select id="adminFilterPriority">
-                            <option value="">All Priorities</option>
-                            <option value="Low">🟢 Low</option>
-                            <option value="Medium">🟡 Medium</option>
-                            <option value="High">🟠 High</option>
-                            <option value="Urgent">🔴 Urgent</option>
-                        </select>
-                        <select id="adminFilterStatus">
-                            <option value="">All Statuses</option>
-                            <option value="Pending">Pending</option>
-                            <option value="In Progress">In Progress</option>
-                            <option value="Resolved">Resolved</option>
-                            <option value="Closed">Closed</option>
-                        </select>
-                        <button class="btn btn-secondary" id="clearFiltersBtn">Clear Filters</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Export / Print Actions -->
-            <div class="admin-actions-bar">
-                <button class="btn btn-secondary" id="exportCSVBtn">📥 Export CSV</button>
-                <button class="btn btn-secondary" id="printReportBtn">🖨️ Print Report</button>
-            </div>
-
-            <!-- Admin Complaints Table -->
-            <div class="card">
-                <div class="card-body">
-                    <div class="admin-list" id="adminList">
-                        <!-- Admin complaint rows rendered by JavaScript -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Analytics Charts -->
-            <div class="charts-row">
-                <div class="card chart-card">
-                    <div class="card-header"><h3>📊 Reports by Category</h3></div>
                     <div class="card-body">
-                        <canvas id="categoryChart" width="400" height="280"></canvas>
-                    </div>
-                </div>
-                <div class="card chart-card">
-                    <div class="card-header"><h3>🏢 Reports by Location</h3></div>
-                    <div class="card-body">
-                        <canvas id="locationChart" width="400" height="280"></canvas>
+                        <!-- Search Bar -->
+                        <div class="search-bar">
+                            <div class="search-input-wrapper">
+                                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                </svg>
+                                <input type="text" id="searchTicket" placeholder="Filter by Ticket ID (e.g. LPU-CLN-104) or keyword...">
+                            </div>
+                        </div>
+
+                        <!-- Filter Segments -->
+                        <div class="segmented-control" role="tablist" aria-label="Status Filters">
+                            <button class="seg-btn active" data-status="all" role="tab" aria-selected="true">All Entries</button>
+                            <button class="seg-btn" data-status="Pending" role="tab" aria-selected="false">Pending</button>
+                            <button class="seg-btn" data-status="In Progress" role="tab" aria-selected="false">In Progress</button>
+                            <button class="seg-btn" data-status="Resolved" role="tab" aria-selected="false">Resolved</button>
+                        </div>
+
+                        <!-- Feed Container -->
+                        <div class="feed-list" id="feedList">
+                            <!-- Injected by JavaScript -->
+                        </div>
                     </div>
                 </div>
             </div>
-        </section>
+
+        </div>
     </main>
 
     <!-- ==================== TEAM INFO MODAL ==================== -->
     <div class="modal-overlay" id="teamModal">
         <div class="modal">
             <div class="modal-header">
-                <h2>👥 Team G12-EcoClean</h2>
-                <button class="modal-close" id="closeTeamModal">✕</button>
+                <div>
+                    <div class="card-kicker">COURSE WORK // CA1 SPECIFICATION</div>
+                    <h2>Team G12-EcoClean</h2>
+                </div>
+                <button class="modal-close" id="closeTeamModal" aria-label="Close modal">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
             </div>
             <div class="modal-body">
-                <div class="team-info">
-                    <p><strong>Course:</strong> CSE326</p>
-                    <p><strong>Project:</strong> Campus Cleanliness Feedback Portal</p>
-                    <p><strong>Institution:</strong> Lovely Professional University</p>
+                <div class="team-meta-box">
+                    <div class="meta-item">
+                        <span class="meta-label">Course Code</span>
+                        <span class="meta-val">CSE326</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Team Designation</span>
+                        <span class="meta-val">G12-EcoClean</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Assessment</span>
+                        <span class="meta-val">CA1 Problem-Based Solution</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Institution</span>
+                        <span class="meta-val">Lovely Professional University</span>
+                    </div>
                 </div>
+
+                <div class="team-roster-title">Project Contributors</div>
                 <div class="team-members">
-                    <h3>Team Members</h3>
                     <div class="member-card">
                         <div class="member-avatar">SD</div>
-                        <div>
+                        <div class="member-details">
                             <strong>Saiyam Doegar</strong>
-                            <p>Reg: 12611394 &nbsp;|&nbsp; Roll: RK4P26SZB38</p>
+                            <div class="member-meta">
+                                <span>Reg: <code>12611394</code></span>
+                                <span class="sep">/</span>
+                                <span>Roll: <code>RK4P26SZB38</code></span>
+                            </div>
                         </div>
                     </div>
                     <div class="member-card">
                         <div class="member-avatar">GA</div>
-                        <div>
+                        <div class="member-details">
                             <strong>Gullapudi Aravind</strong>
-                            <p>Reg: 12611115 &nbsp;|&nbsp; Roll: RK4P26SZB36</p>
+                            <div class="member-meta">
+                                <span>Reg: <code>12611115</code></span>
+                                <span class="sep">/</span>
+                                <span>Roll: <code>RK4P26SZB36</code></span>
+                            </div>
                         </div>
                     </div>
                     <div class="member-card">
                         <div class="member-avatar">AV</div>
-                        <div>
+                        <div class="member-details">
                             <strong>Abinshan V P</strong>
-                            <p>Reg: 12610943 &nbsp;|&nbsp; Roll: RK4P26SZB39</p>
+                            <div class="member-meta">
+                                <span>Reg: <code>12610943</code></span>
+                                <span class="sep">/</span>
+                                <span>Roll: <code>RK4P26SZB39</code></span>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== ADMIN ACTION MODAL ==================== -->
-    <div class="modal-overlay" id="actionModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h2>🔧 Update Complaint</h2>
-                <button class="modal-close" id="closeActionModal">✕</button>
-            </div>
-            <div class="modal-body">
-                <div class="complaint-detail" id="complaintDetail"></div>
-                <div class="form-group">
-                    <label for="updateStatus">Update Status</label>
-                    <select id="updateStatus">
-                        <option value="Pending">Pending</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Resolved">Resolved</option>
-                        <option value="Closed">Closed</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="assignStaff">Assign Staff</label>
-                    <input type="text" id="assignStaff" placeholder="Enter staff member name">
-                </div>
-                <div class="form-group">
-                    <label for="resolutionNotes">Resolution Notes</label>
-                    <textarea id="resolutionNotes" rows="3" placeholder="Add notes about the resolution..."></textarea>
-                </div>
-                <button class="btn btn-primary btn-full" id="saveStatusBtn">💾 Save Changes</button>
             </div>
         </div>
     </div>
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div class="toast" id="toast">
-        <span class="toast-icon" id="toastIcon">✅</span>
-        <span class="toast-message" id="toastMessage">Success!</span>
+        <div class="toast-indicator" id="toastIcon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </div>
+        <span class="toast-message" id="toastMessage">Action completed successfully.</span>
     </div>
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="footer">
-        <div class="container">
-            <p>🌿 LPU EcoClean — Campus Cleanliness Feedback Portal</p>
-            <p>CSE326 &nbsp;|&nbsp; G12-EcoClean &nbsp;|&nbsp; Lovely Professional University © 2026</p>
+        <div class="container footer-content">
+            <div class="footer-left">
+                <strong>LPU EcoClean</strong> &mdash; Campus Sanitation &amp; Facility Feedback System
+            </div>
+            <div class="footer-right">
+                <span>Course: CSE326</span>
+                <span class="sep">&bull;</span>
+                <span>Team: G12-EcoClean</span>
+                <span class="sep">&bull;</span>
+                <span>Lovely Professional University &copy; 2026</span>
+            </div>
         </div>
     </footer>
 
     <!-- ==================== SCRIPTS ==================== -->
     <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/student.js"></script>
 </body>
 </html>
