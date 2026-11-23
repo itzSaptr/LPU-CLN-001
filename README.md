@@ -69,8 +69,12 @@ A responsive, web-based campus cleanliness feedback and facility maintenance por
 ```
 ├── index.html          # Student incident submission & tracking portal
 ├── admin.html          # Admin operations dashboard & authentication
+├── 404.html            # Dedicated 404 Not Found error page
+├── PRODUCT.md          # Product specification & user workflow documentation
+├── DESIGN.md           # Risograph design system specification & tokens
 ├── README.md           # Project documentation and specifications
 ├── .gitignore          # Git exclusion rules
+├── icons/              # Favicon and application SVG icons
 ├── css/
 │   └── style.css       # Complete responsive styling & theme system
 └── js/

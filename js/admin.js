@@ -363,18 +363,33 @@ function renderBarChart(canvasId, data, color) {
     var canvas = document.getElementById(canvasId);
     if (!canvas) return;
     var ctx    = canvas.getContext('2d');
-    var width  = canvas.width;
-    var height = canvas.height;
+
+    var dpr = window.devicePixelRatio || 1;
+    var displayWidth  = 400;
+    var displayHeight = 260;
+    if (canvas.parentElement && canvas.parentElement.clientWidth) {
+        displayWidth = Math.min(canvas.parentElement.clientWidth, 600);
+    }
+    canvas.width  = displayWidth * dpr;
+    canvas.height = displayHeight * dpr;
+    canvas.style.width  = displayWidth + 'px';
+    canvas.style.height = displayHeight + 'px';
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    var width  = displayWidth;
+    var height = displayHeight;
 
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
     ctx.clearRect(0, 0, width, height);
 
     if (!data.labels.length) {
-        ctx.fillStyle = isDark ? '#B2ACA0' : '#5C574E';
+        ctx.fillStyle = isDark ? '#D8D4CA' : '#3D3830';
         ctx.font      = '12px ui-monospace, "SF Mono", Menlo, monospace';
         ctx.textAlign = 'center';
         ctx.fillText('NO DATA REGISTERED', width / 2, height / 2);
+        ctx.restore();
         return;
     }
 
@@ -398,8 +413,8 @@ function renderBarChart(canvasId, data, color) {
         ctx.stroke();
 
         var val = Math.round(maxVal - (maxVal / 4) * i);
-        ctx.fillStyle = isDark ? '#7B7569' : '#8A8376';
-        ctx.font      = '10px ui-monospace, "SF Mono", Menlo, monospace';
+        ctx.fillStyle = isDark ? '#D8D4CA' : '#5C564C';
+        ctx.font      = '11px ui-monospace, "SF Mono", Menlo, monospace';
         ctx.textAlign = 'right';
         ctx.fillText(val, padding - 8, y + 4);
     }
@@ -431,12 +446,14 @@ function renderBarChart(canvasId, data, color) {
         ctx.fillText(data.values[idx], x + barWidth / 2, y - 6);
 
         // X-axis label
-        ctx.fillStyle = isDark ? '#B2ACA0' : '#5C574E';
-        ctx.font      = '9px ui-monospace, "SF Mono", Menlo, monospace';
+        ctx.fillStyle = isDark ? '#D8D4CA' : '#3D3830';
+        ctx.font      = '11px ui-monospace, "SF Mono", Menlo, monospace';
         ctx.textAlign = 'center';
-        var shortLabel = label.length > 9 ? label.substring(0, 8) + '…' : label;
-        ctx.fillText(shortLabel, x + barWidth / 2, height - 10);
+        var shortLabel = label.length > 10 ? label.substring(0, 9) + '…' : label;
+        ctx.fillText(shortLabel, x + barWidth / 2, height - 12);
     });
+
+    ctx.restore();
 }
 
 /* ==================== EXPORT ==================== */

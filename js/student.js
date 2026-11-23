@@ -195,7 +195,10 @@ function setupImageUpload() {
         var reader = new FileReader();
         reader.onload = function (e) {
             currentImage = e.target.result;
-            previewImg.src = currentImage;
+            var container = document.getElementById('previewImgContainer');
+            if (container) {
+                container.innerHTML = '<img id="previewImg" src="' + currentImage + '" alt="Incident Preview">';
+            }
             placeholder.style.display = 'none';
             previewDiv.style.display  = 'block';
         };
@@ -206,7 +209,10 @@ function setupImageUpload() {
 function clearImagePreview() {
     currentImage = null;
     document.getElementById('imageUpload').value = '';
-    document.getElementById('previewImg').src = '';
+    var container = document.getElementById('previewImgContainer');
+    if (container) {
+        container.innerHTML = '';
+    }
     document.getElementById('uploadPlaceholder').style.display = '';
     document.getElementById('imagePreview').style.display = 'none';
 }

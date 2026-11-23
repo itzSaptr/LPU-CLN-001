@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Page Not Found — LPU EcoClean</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+    <style>
+        .notfound-wrapper {
+            max-width: 580px;
+            margin: 60px auto 40px;
+            text-align: center;
+        }
+        .notfound-code {
+            font-family: var(--font-mono);
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--riso-red);
+            letter-spacing: -0.04em;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 0 var(--border-ink);
+        }
+        .notfound-desc {
+            font-size: 1rem;
+            color: var(--ink-muted);
+            margin: 14px 0 28px;
+            line-height: 1.6;
+        }
+        .notfound-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .notfound-support {
+            background: var(--paper-deep);
+            border: 1px dashed var(--border-rule);
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            color: var(--ink-subtle);
+            text-align: left;
+        }
+        .notfound-support strong {
+            color: var(--ink);
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="logo-title-row">
+                        <span class="logo-title">LPU EcoClean</span>
+                        <span class="logo-reg">REF // G12-CSE326</span>
+                    </div>
+                    <span class="tagline">Campus Sanitation &amp; Infrastructure Portal</span>
+                </div>
+            </div>
+
+            <nav class="nav-tabs" aria-label="Portal Navigation">
+                <a href="index.html" class="nav-tab">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                    <span>Student Portal</span>
+                </a>
+                <a href="admin.html" class="nav-tab">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Admin Dashboard</span>
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-outline theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Toggle visual theme">
+                    <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    </svg>
+                    <svg class="theme-icon-moon" style="display:none;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <span class="theme-label">Theme</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container page-main">
+        <div class="card notfound-wrapper">
+            <div class="card-header">
+                <h2>Page Not Found</h2>
+            </div>
+            <div class="card-body">
+                <div class="notfound-code">404</div>
+                <p class="notfound-desc">
+                    The requested page or ticket URL could not be located in the campus database. It may have been relocated, archived, or temporarily unavailable.
+                </p>
+                <div class="notfound-actions">
+                    <a href="index.html" class="btn btn-primary">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12"/>
+                            <polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                        <span>Return to Student Portal</span>
+                    </a>
+                    <a href="admin.html" class="btn btn-secondary">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span>Admin Console</span>
+                    </a>
+                </div>
+                <div class="notfound-support">
+                    <strong>Direct Campus Facilities Support:</strong>
+                    For urgent sanitation hazards, please reach out to LPU Facilities Division at Block 34 Helpdesk or email facilities-cleanliness@lpu.co.in.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <strong>LPU EcoClean</strong> &mdash; Campus Sanitation &amp; Facility Feedback System
+            </div>
+            <div class="footer-right">
+                <span>Course: CSE326</span>
+                <span class="sep">&bull;</span>
+                <span>Team: G12-EcoClean</span>
+                <span class="sep">&bull;</span>
+                <span>Lovely Professional University &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

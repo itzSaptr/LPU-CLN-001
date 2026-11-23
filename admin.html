@@ -4,6 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard — LPU EcoClean Operations</title>
+    <meta name="description" content="Administrative facility sanitation and incident dispatch operations console for Lovely Professional University.">
+    <meta property="og:title" content="Admin Dashboard — LPU EcoClean Operations">
+    <meta property="og:description" content="Administrative facility sanitation and incident dispatch operations console for Lovely Professional University.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="icons/icon-192.svg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Admin Dashboard — LPU EcoClean Operations">
+    <meta name="twitter:description" content="Administrative facility sanitation and incident dispatch operations console for Lovely Professional University.">
+    <meta name="twitter:image" content="icons/icon-192.svg">
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/theme.js"></script>
 </head>
@@ -11,7 +25,7 @@
 
     <!-- ==================== LOGIN SCREEN ==================== -->
     <div class="login-overlay" id="loginOverlay">
-        <div class="login-card">
+        <div class="login-card" data-impeccable-ignore="hard-offset-shadow">
             <div class="login-card-edge" aria-hidden="true"></div>
             <div class="login-header">
                 <div class="login-badge-row">
@@ -167,10 +181,9 @@
     <!-- ==================== ADMIN DASHBOARD ==================== -->
     <main class="container page-main" id="adminMain" style="display:none;">
 
-        <!-- Operational Status Kicker -->
+        <!-- Operational Status Headline -->
         <div class="dashboard-headline">
             <div>
-                <div class="card-kicker">OPERATIONAL SUMMARY // REAL-TIME METRICS</div>
                 <h2>Sanitation Workload &amp; Incident Dispatch</h2>
             </div>
             <div class="admin-actions-bar">
@@ -248,7 +261,6 @@
         <div class="card admin-filters">
             <div class="card-header filters-header">
                 <div>
-                    <div class="card-kicker">DISPATCH FILTERING</div>
                     <h3>Query &amp; Isolate Records</h3>
                 </div>
                 <button class="btn btn-outline btn-sm" id="clearFiltersBtn" type="button">Reset All Filters</button>
@@ -320,7 +332,6 @@
         <div class="card table-card">
             <div class="card-header table-header">
                 <div>
-                    <div class="card-kicker">RECORD MANAGEMENT</div>
                     <h3>Active Facility Logs</h3>
                 </div>
                 <div class="table-legend">
@@ -348,7 +359,6 @@
         <div class="charts-row">
             <div class="card chart-card">
                 <div class="card-header">
-                    <div class="card-kicker">DISTRIBUTION 01</div>
                     <h3>Incidents by Category</h3>
                 </div>
                 <div class="card-body chart-body">
@@ -358,7 +368,6 @@
 
             <div class="card chart-card">
                 <div class="card-header">
-                    <div class="card-kicker">DISTRIBUTION 02</div>
                     <h3>Incidents by Campus Zone</h3>
                 </div>
                 <div class="card-body chart-body">
@@ -374,7 +383,6 @@
         <div class="modal">
             <div class="modal-header">
                 <div>
-                    <div class="card-kicker">ACTION LOG // DISPATCH TRIAGE</div>
                     <h2>Update Sanitation Status</h2>
                 </div>
                 <button class="modal-close" id="closeActionModal" aria-label="Close modal">

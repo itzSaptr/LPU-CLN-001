@@ -4,6 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LPU EcoClean — Campus Sanitation &amp; Facility Feedback</title>
+    <meta name="description" content="Community-driven sanitation feedback and facility dispatch operations portal for Lovely Professional University.">
+    <meta property="og:title" content="LPU EcoClean — Campus Sanitation &amp; Facility Feedback">
+    <meta property="og:description" content="Community-driven sanitation feedback and facility dispatch operations portal for Lovely Professional University.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="icons/icon-192.svg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LPU EcoClean — Campus Sanitation &amp; Facility Feedback">
+    <meta name="twitter:description" content="Community-driven sanitation feedback and facility dispatch operations portal for Lovely Professional University.">
+    <meta name="twitter:image" content="icons/icon-192.svg">
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/theme.js"></script>
 </head>
@@ -90,14 +104,13 @@
             <div class="form-section">
                 <div class="card form-card">
                     <div class="card-header">
-                        <div class="card-kicker">DISPATCH FORM // SECTION 01</div>
                         <h2>Log Cleanliness Incident</h2>
                         <p>Submit campus cleanliness issues directly to the Facilities Maintenance team.</p>
                     </div>
 
                     <form id="complaintForm" class="card-body" novalidate>
                         <!-- Section: Student Metadata -->
-                        <div class="form-section-title">01 / Reporter Identification</div>
+                        <div class="form-section-title">Reporter Identification</div>
 
                         <div class="form-row">
                             <div class="form-group ink-field-wrap">
@@ -149,7 +162,7 @@
                         </div>
 
                         <!-- Section: Location -->
-                        <div class="form-section-title">03 / Exact Campus Coordinates</div>
+                        <div class="form-section-title">Exact Campus Coordinates</div>
 
                         <div class="form-row">
                             <div class="form-group">
@@ -197,7 +210,7 @@
                         </div>
 
                         <!-- Section: Description -->
-                        <div class="form-section-title">04 / Incident Description</div>
+                        <div class="form-section-title">Incident Description</div>
 
                         <div class="form-group ink-field-wrap">
                             <label for="description">
@@ -224,7 +237,7 @@
                                     <small>JPEG, PNG up to 2MB. Image will render in community log.</small>
                                 </div>
                                 <div class="image-preview" id="imagePreview" style="display:none;">
-                                    <img id="previewImg" src="" alt="Incident Preview">
+                                    <div id="previewImgContainer"></div>
                                     <button type="button" class="btn-remove-img" id="removeImg" title="Remove attachment">
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                             <line x1="18" y1="6" x2="6" y2="18"/>
@@ -259,7 +272,6 @@
             <div class="feed-section">
                 <div class="card feed-card-wrapper">
                     <div class="card-header">
-                        <div class="card-kicker">INCIDENT LOG // LIVE REGISTRY</div>
                         <h2>Campus Cleanliness Registry</h2>
                         <p>Real-time log of logged sanitation requests and resolution states.</p>
                     </div>
@@ -300,7 +312,6 @@
         <div class="modal">
             <div class="modal-header">
                 <div>
-                    <div class="card-kicker">COURSE WORK // CA1 SPECIFICATION</div>
                     <h2>Team G12-EcoClean</h2>
                 </div>
                 <button class="modal-close" id="closeTeamModal" aria-label="Close modal">
